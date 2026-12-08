@@ -1,6 +1,4 @@
-Product: MDK-ARM Standard 5.10
-Component: ARM Compiler 5.04 update 1 (build 49)
-Tool: armlink [5040049]
+Component: ARM Compiler 5.05 update 2 (build 169) Tool: armlink [4d0f33]
 
 ==============================================================================
 
@@ -17,6 +15,14 @@ Section Cross References
     stm32f10x_gpio.o(i.GPIO_DeInit) refers to stm32f10x_rcc.o(i.RCC_APB2PeriphResetCmd) for RCC_APB2PeriphResetCmd
     stm32f10x_rcc.o(i.RCC_GetClocksFreq) refers to stm32f10x_rcc.o(.data) for APBAHBPrescTable
     stm32f10x_rcc.o(i.RCC_WaitForHSEStartUp) refers to stm32f10x_rcc.o(i.RCC_GetFlagStatus) for RCC_GetFlagStatus
+    main.o(i.beep_dash) refers to main.o(i.delay_ms) for delay_ms
+    main.o(i.beep_dot) refers to main.o(i.delay_ms) for delay_ms
+    main.o(i.beep_sos) refers to main.o(i.beep_dot) for beep_dot
+    main.o(i.beep_sos) refers to main.o(i.delay_ms) for delay_ms
+    main.o(i.beep_sos) refers to main.o(i.beep_dash) for beep_dash
+    main.o(i.delay_ms) refers to system_stm32f10x.o(.data) for SystemCoreClock
+    main.o(i.main) refers to main.o(i.beep_init) for beep_init
+    main.o(i.main) refers to main.o(i.beep_sos) for beep_sos
     entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry10a.o(.ARM.Collect$$$$0000000D) for __rt_final_cpp
     entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry11a.o(.ARM.Collect$$$$0000000F) for __rt_final_exit
     entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry7b.o(.ARM.Collect$$$$00000008) for _main_clock
@@ -41,7 +47,6 @@ Removing Unused input sections from the image.
     Removing startup_stm32f10x_hd.o(HEAP), (512 bytes).
     Removing core_cm3.o(.emb_text), (32 bytes).
     Removing system_stm32f10x.o(i.SystemCoreClockUpdate), (164 bytes).
-    Removing system_stm32f10x.o(.data), (20 bytes).
     Removing misc.o(i.NVIC_Init), (112 bytes).
     Removing misc.o(i.NVIC_PriorityGroupConfig), (20 bytes).
     Removing misc.o(i.NVIC_SetVectorTable), (20 bytes).
@@ -99,7 +104,7 @@ Removing Unused input sections from the image.
     Removing stm32f10x_rcc.o(i.RCC_WaitForHSEStartUp), (56 bytes).
     Removing stm32f10x_rcc.o(.data), (20 bytes).
 
-60 unused section(s) (total 2922 bytes) removed from the image.
+59 unused section(s) (total 2902 bytes) removed from the image.
 
 ==============================================================================
 
@@ -109,6 +114,10 @@ Image Symbol Table
 
     Symbol Name                              Value     Ov Type        Size  Object(Section)
 
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10b.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10a.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9b.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9a.o ABSOLUTE
@@ -116,12 +125,8 @@ Image Symbol Table
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8a.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7b.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry5.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10b.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
     ..\..\Libraries\CMSIS\core_cm3.c         0x00000000   Number         0  core_cm3.o ABSOLUTE
     ..\..\Libraries\CMSIS\startup\startup_stm32f10x_hd.s 0x00000000   Number         0  startup_stm32f10x_hd.o ABSOLUTE
     ..\..\Libraries\CMSIS\system_stm32f10x.c 0x00000000   Number         0  system_stm32f10x.o ABSOLUTE
@@ -154,8 +159,19 @@ Image Symbol Table
     i.__scatterload_copy                     0x080002d4   Section       14  handlers.o(i.__scatterload_copy)
     i.__scatterload_null                     0x080002e2   Section        2  handlers.o(i.__scatterload_null)
     i.__scatterload_zeroinit                 0x080002e4   Section       14  handlers.o(i.__scatterload_zeroinit)
-    i.main                                   0x080002f2   Section        0  main.o(i.main)
-    STACK                                    0x20000000   Section     1024  startup_stm32f10x_hd.o(STACK)
+    i.beep_dash                              0x080002f4   Section        0  main.o(i.beep_dash)
+    beep_dash                                0x080002f5   Thumb Code    34  main.o(i.beep_dash)
+    i.beep_dot                               0x0800031c   Section        0  main.o(i.beep_dot)
+    beep_dot                                 0x0800031d   Thumb Code    32  main.o(i.beep_dot)
+    i.beep_init                              0x08000340   Section        0  main.o(i.beep_init)
+    beep_init                                0x08000341   Thumb Code    36  main.o(i.beep_init)
+    i.beep_sos                               0x0800036c   Section        0  main.o(i.beep_sos)
+    beep_sos                                 0x0800036d   Thumb Code    64  main.o(i.beep_sos)
+    i.delay_ms                               0x080003ac   Section        0  main.o(i.delay_ms)
+    delay_ms                                 0x080003ad   Thumb Code    62  main.o(i.delay_ms)
+    i.main                                   0x080003f0   Section        0  main.o(i.main)
+    .data                                    0x20000000   Section       20  system_stm32f10x.o(.data)
+    STACK                                    0x20000018   Section     1024  startup_stm32f10x_hd.o(STACK)
 
     Global Symbols
 
@@ -256,10 +272,12 @@ Image Symbol Table
     __scatterload_copy                       0x080002d5   Thumb Code    14  handlers.o(i.__scatterload_copy)
     __scatterload_null                       0x080002e3   Thumb Code     2  handlers.o(i.__scatterload_null)
     __scatterload_zeroinit                   0x080002e5   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
-    main                                     0x080002f3   Thumb Code     4  main.o(i.main)
-    Region$$Table$$Base                      0x080002f8   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x08000308   Number         0  anon$$obj.o(Region$$Table)
-    __initial_sp                             0x20000400   Data           0  startup_stm32f10x_hd.o(STACK)
+    main                                     0x080003f1   Thumb Code    12  main.o(i.main)
+    Region$$Table$$Base                      0x080003fc   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x0800041c   Number         0  anon$$obj.o(Region$$Table)
+    SystemCoreClock                          0x20000000   Data           4  system_stm32f10x.o(.data)
+    AHBPrescTable                            0x20000004   Data          16  system_stm32f10x.o(.data)
+    __initial_sp                             0x20000418   Data           0  startup_stm32f10x_hd.o(STACK)
 
 
 
@@ -269,40 +287,47 @@ Memory Map of the image
 
   Image Entry point : 0x08000131
 
-  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00000308, Max: 0x00080000, ABSOLUTE)
+  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00000430, Max: 0x00080000, ABSOLUTE)
 
-    Execution Region ER_IROM1 (Base: 0x08000000, Size: 0x00000308, Max: 0x00080000, ABSOLUTE)
+    Execution Region ER_IROM1 (Base: 0x08000000, Size: 0x0000041c, Max: 0x00080000, ABSOLUTE)
 
     Base Addr    Size         Type   Attr      Idx    E Section Name        Object
 
     0x08000000   0x00000130   Data   RO            3    RESET               startup_stm32f10x_hd.o
-    0x08000130   0x00000000   Code   RO          503  * .ARM.Collect$$$$00000000  mc_w.l(entry.o)
-    0x08000130   0x00000004   Code   RO          506    .ARM.Collect$$$$00000001  mc_w.l(entry2.o)
-    0x08000134   0x00000004   Code   RO          509    .ARM.Collect$$$$00000004  mc_w.l(entry5.o)
-    0x08000138   0x00000000   Code   RO          511    .ARM.Collect$$$$00000008  mc_w.l(entry7b.o)
-    0x08000138   0x00000000   Code   RO          513    .ARM.Collect$$$$0000000A  mc_w.l(entry8b.o)
-    0x08000138   0x00000008   Code   RO          514    .ARM.Collect$$$$0000000B  mc_w.l(entry9a.o)
-    0x08000140   0x00000000   Code   RO          516    .ARM.Collect$$$$0000000D  mc_w.l(entry10a.o)
-    0x08000140   0x00000000   Code   RO          518    .ARM.Collect$$$$0000000F  mc_w.l(entry11a.o)
-    0x08000140   0x00000004   Code   RO          507    .ARM.Collect$$$$00002712  mc_w.l(entry2.o)
+    0x08000130   0x00000000   Code   RO          528  * .ARM.Collect$$$$00000000  mc_w.l(entry.o)
+    0x08000130   0x00000004   Code   RO          531    .ARM.Collect$$$$00000001  mc_w.l(entry2.o)
+    0x08000134   0x00000004   Code   RO          534    .ARM.Collect$$$$00000004  mc_w.l(entry5.o)
+    0x08000138   0x00000000   Code   RO          536    .ARM.Collect$$$$00000008  mc_w.l(entry7b.o)
+    0x08000138   0x00000000   Code   RO          538    .ARM.Collect$$$$0000000A  mc_w.l(entry8b.o)
+    0x08000138   0x00000008   Code   RO          539    .ARM.Collect$$$$0000000B  mc_w.l(entry9a.o)
+    0x08000140   0x00000000   Code   RO          541    .ARM.Collect$$$$0000000D  mc_w.l(entry10a.o)
+    0x08000140   0x00000000   Code   RO          543    .ARM.Collect$$$$0000000F  mc_w.l(entry11a.o)
+    0x08000140   0x00000004   Code   RO          532    .ARM.Collect$$$$00002712  mc_w.l(entry2.o)
     0x08000144   0x00000024   Code   RO            4    .text               startup_stm32f10x_hd.o
-    0x08000168   0x00000024   Code   RO          520    .text               mc_w.l(init.o)
+    0x08000168   0x00000024   Code   RO          545    .text               mc_w.l(init.o)
     0x0800018c   0x00000008   Code   RO           24    i.SetSysClock       system_stm32f10x.o
     0x08000194   0x000000e0   Code   RO           25    i.SetSysClockTo72   system_stm32f10x.o
     0x08000274   0x00000060   Code   RO           27    i.SystemInit        system_stm32f10x.o
-    0x080002d4   0x0000000e   Code   RO          524    i.__scatterload_copy  mc_w.l(handlers.o)
-    0x080002e2   0x00000002   Code   RO          525    i.__scatterload_null  mc_w.l(handlers.o)
-    0x080002e4   0x0000000e   Code   RO          526    i.__scatterload_zeroinit  mc_w.l(handlers.o)
-    0x080002f2   0x00000004   Code   RO          491    i.main              main.o
-    0x080002f6   0x00000002   PAD
-    0x080002f8   0x00000010   Data   RO          522    Region$$Table       anon$$obj.o
+    0x080002d4   0x0000000e   Code   RO          549    i.__scatterload_copy  mc_w.l(handlers.o)
+    0x080002e2   0x00000002   Code   RO          550    i.__scatterload_null  mc_w.l(handlers.o)
+    0x080002e4   0x0000000e   Code   RO          551    i.__scatterload_zeroinit  mc_w.l(handlers.o)
+    0x080002f2   0x00000002   PAD
+    0x080002f4   0x00000028   Code   RO          491    i.beep_dash         main.o
+    0x0800031c   0x00000024   Code   RO          492    i.beep_dot          main.o
+    0x08000340   0x0000002c   Code   RO          493    i.beep_init         main.o
+    0x0800036c   0x00000040   Code   RO          494    i.beep_sos          main.o
+    0x080003ac   0x00000044   Code   RO          495    i.delay_ms          main.o
+    0x080003f0   0x0000000c   Code   RO          496    i.main              main.o
+    0x080003fc   0x00000020   Data   RO          547    Region$$Table       anon$$obj.o
 
 
-    Execution Region RW_IRAM1 (Base: 0x20000000, Size: 0x00000400, Max: 0x00010000, ABSOLUTE)
+    Execution Region RW_IRAM1 (Base: 0x20000000, Size: 0x00000418, Max: 0x00010000, ABSOLUTE)
 
     Base Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x20000000   0x00000400   Zero   RW            1    STACK               startup_stm32f10x_hd.o
+    0x20000000   0x00000014   Data   RW           28    .data               system_stm32f10x.o
+    0x20000014   0x00000004   PAD
+    0x20000018   0x00000400   Zero   RW            1    STACK               startup_stm32f10x_hd.o
 
 
 ==============================================================================
@@ -312,15 +337,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
 
-         0          0          0          0          0       4288   core_cm3.o
-         4          0          0          0          0        435   main.o
-        36          8        304          0       1024        880   startup_stm32f10x_hd.o
-       328         28          0          0          0       2045   system_stm32f10x.o
+         0          0          0          0          0       4504   core_cm3.o
+       264         24          0          0          0       2415   main.o
+        36          8        304          0       1024        848   startup_stm32f10x_hd.o
+       328         28          0         20          0       2193   system_stm32f10x.o
 
     ----------------------------------------------------------------------
-       370         36        320          0       1024       7648   Object Totals
-         0          0         16          0          0          0   (incl. Generated)
-         2          0          0          0          0          0   (incl. Padding)
+       628         60        336         20       1028       9960   Object Totals
+         0          0         32          0          0          0   (incl. Generated)
+         0          0          0          0          4          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
@@ -338,8 +363,8 @@ Image component sizes
         36          8          0          0          0         68   init.o
 
     ----------------------------------------------------------------------
-        86         16          0          0          0         68   Library Totals
-         0          0          0          0          0          0   (incl. Padding)
+        88         16          0          0          0         68   Library Totals
+         2          0          0          0          0          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
@@ -348,7 +373,7 @@ Image component sizes
         86         16          0          0          0         68   mc_w.l
 
     ----------------------------------------------------------------------
-        86         16          0          0          0         68   Library Totals
+        88         16          0          0          0         68   Library Totals
 
     ----------------------------------------------------------------------
 
@@ -357,15 +382,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-       456         52        320          0       1024       7764   Grand Totals
-       456         52        320          0       1024       7764   ELF Image Totals
-       456         52        320          0          0          0   ROM Totals
+       716         76        336         20       1028       9764   Grand Totals
+       716         76        336         20       1028       9764   ELF Image Totals
+       716         76        336         20          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)                  776 (   0.76kB)
-    Total RW  Size (RW Data + ZI Data)              1024 (   1.00kB)
-    Total ROM Size (Code + RO Data + RW Data)        776 (   0.76kB)
+    Total RO  Size (Code + RO Data)                 1052 (   1.03kB)
+    Total RW  Size (RW Data + ZI Data)              1048 (   1.02kB)
+    Total ROM Size (Code + RO Data + RW Data)       1072 (   1.05kB)
 
 ==============================================================================
 
