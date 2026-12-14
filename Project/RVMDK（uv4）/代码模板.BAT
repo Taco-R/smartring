@@ -10,5 +10,5 @@ SET CPU_CLOCK=0x00B71B00
 "D:\Browser\ARM\ARMCC\Bin\ArmCC" --Via "..\..\output\stm32f10x_gpio.__i"
 "D:\Browser\ARM\ARMCC\Bin\ArmCC" --Via "..\..\output\stm32f10x_rcc.__i"
 "D:\Browser\ARM\ARMCC\Bin\ArmCC" --Via "..\..\output\main.__i"
-"D:\Browser\ARM\ARMCC\Bin\ArmLink" --Via "..\..\Output\Taco-2.lnp"
-"D:\Browser\ARM\ARMCC\Bin\fromelf.exe" "..\..\Output\Taco-2.axf" --i32combined --output "..\..\Output\Taco-2.hex"
+"D:\Browser\ARM\ARMCC\Bin\ArmLink" --Via "..\..\Output\Taco-3.lnp"
+"D:\Browser\ARM\ARMCC\Bin\fromelf.exe" "..\..\Output\Taco-3.axf" --i32combined --output "..\..\Output\Taco-3.hex"
