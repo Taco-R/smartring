@@ -5,6 +5,7 @@
 "..\..\output\misc.o"
 "..\..\output\stm32f10x_gpio.o"
 "..\..\output\stm32f10x_rcc.o"
+"..\..\output\stm32f10x_usart.o"
 "..\..\output\main.o"
 --library_type=microlib --strict --scatter "..\..\Output\Taco-3.sct"
 --summary_stderr --info summarysizes --map --xref --callgraph --symbols
