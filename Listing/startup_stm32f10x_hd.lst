@@ -553,11 +553,11 @@ ARM Macro Assembler    Page 9
               00000000 
 Command Line: --debug --xref --diag_suppress=9931 --cpu=Cortex-M3 --apcs=interw
 ork --depend=..\..\output\startup_stm32f10x_hd.d -o..\..\output\startup_stm32f1
-0x_hd.o -I"D:\Browser\Demo_code 2\Demo_Code\Project\RVMDK£¨uv4£©\RTE" -ID:\Brow
-ser\ARM\PACK\Keil\STM32F1xx_DFP\2.4.1\Device\Include -ID:\Browser\ARM\CMSIS\Inc
-lude --predefine="__MICROLIB SETA 1" --predefine="__UVISION_VERSION SETA 515" -
--predefine="STM32F10X_HD SETA 1" --list=..\..\listing\startup_stm32f10x_hd.lst 
-..\..\Libraries\CMSIS\startup\startup_stm32f10x_hd.s
+0x_hd.o -ID:\Browser\Demo_Code\Project\RVMDK£¨uv4£©\RTE -ID:\Browser\ARM\PACK\K
+eil\STM32F1xx_DFP\2.4.1\Device\Include -ID:\Browser\ARM\CMSIS\Include --predefi
+ne="__MICROLIB SETA 1" --predefine="__UVISION_VERSION SETA 515" --predefine="ST
+M32F10X_HD SETA 1" --list=..\..\listing\startup_stm32f10x_hd.lst ..\..\Librarie
+s\CMSIS\startup\startup_stm32f10x_hd.s
 
 
 
