@@ -1,9 +1,12 @@
 #include "bsp_usart.h"
+#include "FreeRTOS.h"
+#include "queue.h"
+#include "app.config.h"
 
-/*
- * USART1: 115200 baud, 8 data bits, 1 stop bit, no parity, no flow control.
- * RXNE interrupt echoes every received byte back to the PC.
- */
+/* Queue declared in app.config.c, filled by the RXNE ISR, drained by uart_task */
+extern QueueHandle_t q_uart_queue;
+
+/* USART1: 115200 8N1. RXNE ISR pushes each byte into the FreeRTOS queue. */
 void USART1_Init(void)
 {
     GPIO_InitTypeDef GPIO_InitStructure;
@@ -31,9 +34,11 @@ void USART1_Init(void)
     USART_InitStructure.USART_Mode = USART_Mode_Rx | USART_Mode_Tx;
     USART_Init(DEBUG_USART1, &USART_InitStructure);
 
+    /* priority 5 = configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY,
+       so xQueueSendFromISR() is legal in this ISR */
     NVIC_InitStructure.NVIC_IRQChannel = DEBUG_USART_IRQn;
-    NVIC_InitStructure.NVIC_IRQChannelPreemptionPriority = 1;
-    NVIC_InitStructure.NVIC_IRQChannelSubPriority = 1;
+    NVIC_InitStructure.NVIC_IRQChannelPreemptionPriority = 5;
+    NVIC_InitStructure.NVIC_IRQChannelSubPriority = 0;
     NVIC_InitStructure.NVIC_IRQChannelCmd = ENABLE;
     NVIC_Init(&NVIC_InitStructure);
 
@@ -57,14 +62,25 @@ void USART1_SendString(const char *str)
     }
 }
 
-/* Called by the USART1 vector in startup_stm32f10x_hd.s.
- * Reading DR clears RXNE; the byte is sent straight back (echo).
- */
+/* printf() retarget: send every character to USART1 */
+int fputc(int ch, FILE *f)
+{
+    (void)f;
+
+    USART1_SendByte((char)ch);
+    return ch;
+}
+
+/* USART1 RXNE interrupt: push byte to queue (no blocking in ISR) */
 void USART1_IRQHandler(void)
 {
+    BaseType_t xHigherPriorityTaskWoken = pdFALSE;
+    uint8_t c;
+
     if (USART_GetITStatus(DEBUG_USART1, USART_IT_RXNE) != RESET)
     {
-        char ch = (char)USART_ReceiveData(DEBUG_USART1);
-        USART1_SendByte(ch);
+        c = (uint8_t)USART_ReceiveData(DEBUG_USART1);
+        xQueueSendFromISR(q_uart_queue, &c, &xHigherPriorityTaskWoken);
     }
+    portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
 }

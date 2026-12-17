@@ -29,3 +29,17 @@
 ..\..\output\bsp_usart.o: ..\..\Libraries\FWlib\inc\stm32f10x_usart.h
 ..\..\output\bsp_usart.o: ..\..\Libraries\FWlib\inc\stm32f10x_wwdg.h
 ..\..\output\bsp_usart.o: ..\..\Libraries\FWlib\inc\misc.h
+..\..\output\bsp_usart.o: D:\Browser\ARM\ARMCC\Bin\..\include\stdio.h
+..\..\output\bsp_usart.o: ..\..\FreeRTOS\include\FreeRTOS.h
+..\..\output\bsp_usart.o: D:\Browser\ARM\ARMCC\Bin\..\include\stddef.h
+..\..\output\bsp_usart.o: ..\..\User\FreeRTOSConfig.h
+..\..\output\bsp_usart.o: ..\..\FreeRTOS\include\projdefs.h
+..\..\output\bsp_usart.o: ..\..\FreeRTOS\include\portable.h
+..\..\output\bsp_usart.o: ..\..\FreeRTOS\include\deprecated_definitions.h
+..\..\output\bsp_usart.o: ..\..\FreeRTOS\port\portmacro.h
+..\..\output\bsp_usart.o: ..\..\FreeRTOS\include\mpu_wrappers.h
+..\..\output\bsp_usart.o: ..\..\FreeRTOS\include\queue.h
+..\..\output\bsp_usart.o: ..\..\FreeRTOS\include\task.h
+..\..\output\bsp_usart.o: ..\..\FreeRTOS\include\list.h
+..\..\output\bsp_usart.o: ..\..\User\app.config.h
+..\..\output\bsp_usart.o: ..\..\FreeRTOS\include\semphr.h

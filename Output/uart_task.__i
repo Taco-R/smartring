@@ -1,0 +1,6 @@
+-c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I..\..\Libraries\CMSIS -I..\..\Libraries\CMSIS\startup -I..\..\User -I..\..\Libraries\FWlib\inc -I..\..\FreeRTOS\include -I..\..\FreeRTOS\port
+-I "D:\Browser\Demo_code 2\Demo_Code\Project\RVMDK£¨uv4£©\RTE"
+-I D:\Browser\ARM\PACK\Keil\STM32F1xx_DFP\2.4.1\Device\Include
+-I D:\Browser\ARM\CMSIS\Include
+-D__UVISION_VERSION="515" -DSTM32F10X_HD -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER
+-o ..\..\output\uart_task.o --omf_browse ..\..\output\uart_task.crf --depend ..\..\output\uart_task.d "..\..\User\uart_task.c"
